@@ -1,0 +1,168 @@
+---
+title: Integrations and Partnerships
+description: Learn how to connect Duczer East with third-party platforms and leverage technology partnerships for seamless enterprise workflows.
+---
+
+## Overview
+
+Duczer East integrates seamlessly with leading enterprise platforms to enable data-centric AI and robust workflows. You benefit from partnerships with WSO2, MuleSoft, and Cloudera, allowing API management, event-driven architectures, and KYC/AML processing.
+
+<Columns cols={3}>
+  <Card title="WSO2 API Management" icon="cloud" href="#wso2">
+    Secure and scale APIs with full lifecycle management.
+  </Card>
+  <Card title="MuleSoft Anypoint" icon="settings" href="#mulesoft">
+    Connect applications across hybrid environments.
+  </Card>
+  <Card title="Cloudera for KYC/AML" icon="shield" href="#cloudera">
+    Process compliance data at enterprise scale.
+  </Card>
+</Columns>
+
+## API Management
+
+Connect Duczer East to API gateways like WSO2 and MuleSoft for policy enforcement, monitoring, and traffic control.
+
+<Tabs>
+  <Tab title="WSO2" icon="cloud">
+    Deploy WSO2 API Manager to proxy `https://api.example.com/v1/integrations`.
+
+    <CodeGroup tabs="JavaScript,Python">
+    ```javascript
+    const response = await fetch('https://api.example.com/v1/integrations', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer YOUR_TOKEN',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ event: 'user.created' })
+    });
+    ```
+    ```python
+    import requests
+    response = requests.post(
+      'https://api.example.com/v1/integrations',
+      headers={'Authorization': 'Bearer YOUR_TOKEN'},
+      json={'event': 'user.created'}
+    )
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="MuleSoft" icon="settings">
+    Use Anypoint Platform to orchestrate flows with Duczer East endpoints.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Store tokens securely using environment variables like `{API_TOKEN}`.
+</Callout>
+
+## Event-Driven Architecture Setup
+
+Build reactive systems with Duczer East webhooks and message brokers.
+
+<Steps>
+  <Step title="Configure Broker" icon="settings">
+    Set up Kafka or RabbitMQ topics for events.
+  </Step>
+  <Step title="Register Webhook" icon="link">
+    ```bash
+    curl -X POST https://api.example.com/v1/webhooks \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -d '{"url": "https://your-webhook-url.com/webhook", "events": ["user.created", "payment.processed"]}'
+    ```
+  </Step>
+  <Step title="Test Integration" icon="play">
+    Trigger a test event and verify delivery.
+  </Step>
+</Steps>
+
+## Cloudera Integration for KYC/AML
+
+Leverage Cloudera Data Platform for scalable compliance processing.
+
+Integrate Duczer East with Cloudera CDP to analyze KYC documents using knowledge graphs.
+
+```mermaid
+graph LR
+    A[Duczer East API] --> B[Cloudera CDP]
+    B --> C[Vector DB]
+    C --> D[KYC Verification]
+    D --> A
+```
+
+<ParamField path="document_id" param-type="string" required="true">
+  Unique KYC document identifier.
+</ParamField>
+
+<ParamField header="X-Cloudera-Token" param-type="string" required="true">
+  Cloudera authentication token.
+</ParamField>
+
+<Request tabs="cURL,JavaScript">
+```bash
+curl https://api.example.com/v1/kyc \
+  -H "Authorization: Bearer YOUR_TOKEN" \
+  -H "X-Cloudera-Token: CLUDERA_TOKEN" \
+  -d '{"document_id": "doc_123"}'
+```
+```javascript
+fetch('https://api.example.com/v1/kyc', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_TOKEN',
+    'X-Cloudera-Token': 'CLUDERA_TOKEN'
+  },
+  body: JSON.stringify({ document_id: 'doc_123' })
+});
+```
+</Request>
+
+<Response tabs="200,400">
+```json
+{
+  "status": "verified",
+  "risk_score": 0.12,
+  "details": "Identity confirmed"
+}
+```
+```json
+{
+  "error": "Invalid document",
+  "code": "KYC_001"
+}
+```
+</Response>
+
+## Webhook Configurations and Security
+
+Secure webhook endpoints with signature verification.
+
+<Expandable title="Advanced Security" default-open="false">
+  Validate payloads using HMAC SHA-256.
+
+  ```javascript
+  const crypto = require('crypto');
+  const signature = crypto.createHmac('sha256', 'YOUR_WEBHOOK_SECRET')
+    .update(payload)
+    .digest('hex');
+  if (signature !== receivedSignature) {
+    throw new Error('Invalid signature');
+  }
+  ```
+</Expandable>
+
+<Callout kind="alert">
+  Always use HTTPS for webhooks and rotate secrets regularly.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="API Reference" icon="code" href="/api-reference" horizontal>
+    Explore full endpoint documentation.
+  </Card>
+  <Card title="Troubleshooting" icon="help-circle" href="/troubleshooting" horizontal>
+    Common integration issues and solutions.
+  </Card>
+</Columns>

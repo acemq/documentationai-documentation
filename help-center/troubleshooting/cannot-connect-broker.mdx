@@ -1,0 +1,31 @@
+---
+title: Cannot Connect to AceMQ Broker
+description: Connection issues and quick fixes for AceMQ broker.
+---
+
+## Symptoms
+
+- Cannot establish connection to AceMQ broker
+- Error: "Connection refused" or timeout
+
+## Possible Causes
+
+- Invalid broker URL
+- Firewall block
+- Wrong credentials
+
+## Quick Fix
+
+<Steps>
+  <Step title="Test broker URL">
+    ````bash
+    nc -vz broker.duczer.com 5672
+    ````
+  </Step>
+  <Step title="Check credentials">
+    Confirm `username` and `password` match dashboard settings.
+  </Step>
+  <Step title="Check firewall">
+    Open port 5672 to outbound connections.
+  </Step>
+</Steps>

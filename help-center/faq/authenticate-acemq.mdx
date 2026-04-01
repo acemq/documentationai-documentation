@@ -1,0 +1,21 @@
+---
+title: How do I authenticate with AceMQ?
+description: Authentication process for AceMQ.
+---
+
+## Overview
+
+Authenticate API and SDK requests using a project token.
+
+## How to Get a Token
+
+1. Log in to your Duczer East dashboard
+2. Navigate to **AceMQ > API Tokens**
+3. Click **Generate Token**. Copy & store safely
+
+## Example Usage
+
+```bash
+curl -H "Authorization: Bearer PROJECT_TOKEN" \
+  https://api.duczer.com/acemq/queues
+```

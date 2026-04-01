@@ -1,0 +1,123 @@
+---
+title: Changelog
+description: Track the latest updates, features, and improvements in Duczer East.
+---
+
+## Recent Releases
+
+<Callout kind="info">
+  Check here for the latest version history, including new AI and integration features, performance enhancements, and bug fixes.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added agentic AI workflows for data-centric processing with ontology support.
+- Introduced enterprise integration connectors for event-driven architectures.
+- Enhanced KYC/AML module with real-time compliance checks.
+
+## Improvements
+
+- Optimized vector database queries for 40% faster retrieval.
+- Improved API response times in high-load scenarios.
+
+## Bug Fixes
+
+- Fixed intermittent failures in microservices orchestration.
+- Resolved configuration parsing issues with complex YAML files.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Built-in knowledge graph builder for semantic AI layers.
+- Native support for MCP and A2A protocols in integrations.
+
+## Bug Fixes
+
+- Corrected token refresh logic in authentication flows.
+- Patched memory leaks in long-running data pipelines.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Core data engineering platform with AI agent orchestration.
+- Secure integration hub for enterprise APIs and webhooks.
+
+## Breaking Changes
+
+- Updated configuration schema to version 2.0—review your `duczer-config.yaml` files.
+- Deprecated legacy auth endpoints; migrate to OAuth 2.0.
+
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade to the latest version.
+
+<Steps>
+  <Step title="Backup Configuration" icon="database">
+
+    Save your current setup:
+
+````bash
+cp duczer-config.yaml duczer-config.yaml.backup
+````
+
+  </Step>
+  <Step title="Update Package" icon="download">
+    <CodeGroup tabs="npm,yarn">
+````bash
+npm install duczer-east@latest
+````
+````bash
+yarn add duczer-east@latest
+````
+    </CodeGroup>
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    ```bash
+    duczer migrate --config duczer-config.yaml
+    ```
+  </Step>
+  <Step title="Restart Services" icon="refresh-cw">
+    ```bash
+    duczer restart
+    ```
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, test your AI workflows and integrations using the dashboard at `https://dashboard.example.com`.
+</Callout>
+
+## Upcoming Roadmap
+
+Explore what's next for Duczer East.
+
+<Columns cols={2}>
+  <Card title="Q4 2024: Advanced AI Agents" icon="zap" href="/guides/ai-agents">
+    Autonomous agents with multi-modal data processing and self-healing capabilities.
+  </Card>
+  <Card title="Q1 2025: Zero-Trust Integrations" icon="shield" href="/guides/security">
+    Enhanced KYC/AML with blockchain verification and federated learning.
+  </Card>
+  <Card title="Q2 2025: Hybrid Cloud Support" icon="cloud" href="/configuration/cloud">
+    Seamless multi-cloud data pipelines and serverless deployments.
+  </Card>
+  <Card title="Ongoing: Performance" icon="trending-up" href="/optimization">
+    Continuous optimizations for sub-`100ms` latencies in production.
+  </Card>
+</Columns>
+
+| Version | Release Date | Key Focus |
+|---------|--------------|-----------|
+| v1.2.0  | 2024-10-15  | AI workflows & integrations |
+| v1.1.0  | 2024-09-20  | Knowledge graphs & fixes |
+| v1.0.0  | 2024-08-10  | Initial release |
